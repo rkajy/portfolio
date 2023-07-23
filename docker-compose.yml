@@ -1,0 +1,44 @@
+version: '3.1'
+
+services:
+  portfolio-frontend:
+    build:
+      context: portfolio-frontend
+    ports:
+      - 3000:3000
+    stdin_open: true
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: always
+    networks:
+      - react-express
+    depends_on:
+      - portfolio-backend
+
+  portfolio-backend:
+    restart: always
+    build:
+      context: portfolio-backend
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    depends_on:
+      - mongo
+    networks:
+      - express-mongo
+      - react-express
+    expose: 
+      - 3000
+
+  mongo:
+    restart: always
+    image: mongo
+    ports:
+      - 27017:27017
+    volumes:
+      - ./data:/data/db
+    networks:
+      - express-mongo
+
+networks:
+  react-express:
+  express-mongo:
