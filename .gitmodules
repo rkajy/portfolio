@@ -1,0 +1,9 @@
+[submodule "portfolio-frontend"]
+	path = portfolio-frontend
+	url = git@github.com:rkajy/portfolio-frontend.git
+[submodule "portfolio-backend"]
+	path = portfolio-backend
+	url = git@github.com:rkajy/portfolio-backend.git
+[submodule "portfolio-mailer"]
+	path = portfolio-mailer
+	url = git@github.com:rkajy/portfolio-mailer.git

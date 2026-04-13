@@ -1,5 +1,4 @@
-portfolio-frontend/
-portfolio-backend/
 .idea/
 data
 *.log
+.codex
